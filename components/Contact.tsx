@@ -1,8 +1,8 @@
 const links = [
   { label: "email", value: "ethanjamesestino@gmail.com", href: "mailto: ethanjamesestino@gmail.com" },
   { label: "github", value: "github.com/Sylom", href: "https://github.com/Sylom" },
-  { label: "linkedin", value: "linkedin.com/in/yourname", href: "https://linkedin.com/in/yourname" },
-  { label: "tryhackme", value: "tryhackme.com/p/yourname", href: "https://tryhackme.com/p/yourname" },
+  { label: "linkedin", value: "linkedin.com/in/ethan-james-estino", href: "https://www.linkedin.com/in/ethan-james-estino-5ab6a944b" },
+  { label: "tryhackme", value: "tryhackme.com/p/saberu1213", href: "https://tryhackme.com/p/saberu1213" },
 ];
 
 export default function Contact() {

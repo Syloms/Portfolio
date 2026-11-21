@@ -15,16 +15,15 @@ const credentials = [
     title: "BSIT — Bachelor of Science in Information Technology",
     org: "Southway College of Technology",
     status: "completed",
-    image: null,
+    image: "/certs/bsit.jpg",
   },
   {
     id: "CRED-03",
     title: "Civil Service Examination — Professional Level (Passed)",
     org: "Civil Service Commission, Region CARAGA",
     status: "completed",
-    image: "/certs/Examinee_321313_copy_page-0001.jpg",
+    image: "/certs/csc.jpg",
   },
-
   {
     id: "CRED-04",
     title: "Lean Six Sigma Yellow Belt",
@@ -69,13 +68,20 @@ const credentials = [
   },
   {
     id: "CRED-10",
+    title: "LEGO Educational Robotics and Computer Technical Training",
+    org: "University of Mindanao · in partnership with REF Marketing",
+    status: "completed",
+    image: "/certs/lego-robotics-training.png",
+  },
+  {
+    id: "CRED-11",
     title: "picoCTF Practice Track",
     org: "picoCTF (CMU)",
     status: "in progress",
     image: null,
   },
   {
-    id: "CRED-11",
+    id: "CRED-12",
     title: "Security+ or equivalent foundational cert",
     org: "planned",
     status: "planned",
