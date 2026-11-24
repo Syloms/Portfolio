@@ -4,6 +4,7 @@ const links = [
   { href: "#credentials", label: "credentials" },
   { href: "#log", label: "log" },
   { href: "#contact", label: "contact" },
+  { href: "#now", label: "now" }
 ];
 
 export default function Nav() {

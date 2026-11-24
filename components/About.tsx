@@ -1,8 +1,10 @@
+import SectionHeading from "./SectionHeadings";
+
 export default function About() {
   return (
     <section id="about" className="border-b border-border px-6 py-16">
       <div className="mx-auto max-w-5xl">
-        <p className="mb-6 font-mono text-xs text-teal">./about</p>
+        <SectionHeading index="01" label="about" />
         <div className="grid gap-10 sm:grid-cols-[1.3fr,1fr]">
           <div className="space-y-4 text-ink/90">
             <p>

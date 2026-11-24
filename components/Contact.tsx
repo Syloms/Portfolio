@@ -1,3 +1,5 @@
+import SectionHeading from "./sectionheadings";
+
 const links = [
   { label: "email", value: "ethanjamesestino@gmail.com", href: "mailto: ethanjamesestino@gmail.com" },
   { label: "github", value: "github.com/Sylom", href: "https://github.com/Sylom" },
@@ -9,7 +11,7 @@ export default function Contact() {
   return (
     <section id="contact" className="px-6 py-16">
       <div className="mx-auto max-w-5xl">
-        <p className="mb-6 font-mono text-xs text-teal">./contact</p>
+        <SectionHeading index="04" label="contact" />
         <div className="rounded-lg border border-border bg-panel p-6 sm:p-8">
           <p className="mb-6 max-w-md text-ink/90">
             Open to internships, entry-level roles, and conversations with

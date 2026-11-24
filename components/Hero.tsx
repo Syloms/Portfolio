@@ -1,5 +1,6 @@
 "use client";
 
+import Greeting from "./Greetings";
 import { useEffect, useState } from "react";
 
 const LINES = [
@@ -40,6 +41,7 @@ export default function Hero() {
       className="grid-fade relative overflow-hidden border-b border-border px-6 pb-20 pt-16 sm:pt-24"
     >
       <div className="relative z-10 mx-auto max-w-5xl">
+        <Greeting />
         <div className="scan animate-fade-in terminal-fade rounded-lg border border-border bg-panel p-6 opacity-0 shadow-2xl shadow-black/40 sm:p-8">
           <div className="mb-4 flex items-center gap-2">
             <span className="h-3 w-3 rounded-full bg-alert/70" />
@@ -83,13 +85,14 @@ export default function Hero() {
             />
             <div>
               <h1 className="font-mono text-3xl font-semibold text-ink sm:text-4xl">
-                EthanJames Estino
-              </h1>
-              <p className="mt-2 max-w-xl text-muted">
-                Early-career, methodical, and building a public record of what I
-                learn — CTF challenges, small projects, and the fundamentals,
-                logged as I go.
-              </p>
+                  EthanJames Estino
+                </h1>
+                <p className="mt-2 font-mono text-lg text-ink sm:text-xl">
+                  Learning how things break, <em className="not-italic text-amber">to help defend them.</em>
+                </p>
+                <p className="mt-3 max-w-xl text-muted">
+                  Early-career, methodical, and building a public record of what I learn.
+                </p>
             </div>
           </div>
           <div className="flex gap-3">

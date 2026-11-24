@@ -6,18 +6,22 @@ import Certifications from "@/components/Certifications";
 import Log from "@/components/Log";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import LatestWriteup from "@/components/LatestWriteup";
+import Now from "@/components/Now";
 
 export default function Home() {
   return (
     <main className="min-h-screen bg-bg">
       <Nav />
-      <Hero />
-      <About />
-      <Skills />
-      <Certifications />
-      <Log />
-      <Contact />
-      <Footer />
+<Hero />
+<LatestWriteup />
+<About />
+<Now />
+<Skills />
+<Certifications />
+<Log />
+<Contact />
+<Footer />
     </main>
   );
 }

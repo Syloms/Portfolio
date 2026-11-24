@@ -29,7 +29,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${mono.variable} ${sans.variable}`}>
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">{children}
+        <a href="#top" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-amber focus:px-3 focus:py-2 focus:font-mono focus:text-xs focus:text-bg">
+             skip to content
+      </a>
+      </body>
     </html>
   );
 }

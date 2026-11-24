@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import SectionHeading from "./sectionheadings";
 
 const credentials = [
   {
@@ -130,7 +131,7 @@ export default function Certifications() {
   return (
     <section id="credentials" className="border-b border-border px-6 py-16">
       <div className="mx-auto max-w-5xl">
-        <p className="mb-6 font-mono text-xs text-teal">./credentials</p>
+        <SectionHeading index="02" label="credentials" />
         <div className="space-y-3">
           {credentials.map((c) => (
             <div

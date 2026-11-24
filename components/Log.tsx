@@ -1,3 +1,5 @@
+import SectionHeading from "./sectionheadings";
+
 type Details = {
   challenge: string;
   approach: string[];
@@ -180,10 +182,7 @@ export default function Log() {
   return (
     <section id="log" className="border-b border-border px-6 py-16">
       <div className="mx-auto max-w-5xl">
-        <div className="mb-6 flex items-baseline justify-between">
-          <p className="font-mono text-xs text-teal">./log --all</p>
-          <p className="font-mono text-xs text-muted">{entries.length} entries</p>
-        </div>
+        <SectionHeading index="01.2" label="log" meta={`${entries.length} entries`} />
         <div className="space-y-4">
           {entries.map((e) => (
             <article

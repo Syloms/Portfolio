@@ -1,3 +1,5 @@
+import SectionHeading from "./sectionheadings";
+
 const groups = [
   {
     label: "development",
@@ -17,11 +19,13 @@ const groups = [
   },
 ];
 
+const toolbox = ["Linux", "Wireshark", "Nmap", "Burp Suite", "Flutter", "Dart", "Firebase", "Git", "GitHub", "VS Code", "Vercel", "picoCTF", "TryHackMe"];
+
 export default function Skills() {
   return (
     <section id="skills" className="border-b border-border px-6 py-16">
       <div className="mx-auto max-w-5xl">
-        <p className="mb-6 font-mono text-xs text-teal">./skills</p>
+        <SectionHeading index="03" label="skills" />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {groups.map((g) => (
             <div
@@ -41,6 +45,20 @@ export default function Skills() {
               </ul>
             </div>
           ))}
+        </div>
+
+        <div className="mt-10">
+          <p className="mb-3 font-mono text-xs text-muted">// toolbox</p>
+          <div className="flex flex-wrap gap-2">
+            {toolbox.map((t) => (
+              <span
+                key={t}
+                className="rounded border border-border bg-panel px-3 py-1.5 font-mono text-xs text-ink/90 transition-colors hover:border-teal hover:text-teal"
+              >
+                {t}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </section>
