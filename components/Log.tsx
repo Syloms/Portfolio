@@ -1,4 +1,4 @@
-import SectionHeading from "./sectionheadings";
+import SectionHeading from "./SectionHeadings";
 
 type Details = {
   challenge: string;

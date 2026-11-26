@@ -1,4 +1,4 @@
-import SectionHeading from "./sectionheadings";
+import SectionHeading from "./SectionHeadings";
 
 const links = [
   { label: "email", value: "ethanjamesestino@gmail.com", href: "mailto: ethanjamesestino@gmail.com" },

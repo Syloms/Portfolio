@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import SectionHeading from "./sectionheadings";
+import SectionHeading from "./SectionHeadings";
 
 const credentials = [
   {

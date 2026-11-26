@@ -1,4 +1,4 @@
-import SectionHeading from "./sectionheadings";
+import SectionHeading from "./SectionHeadings";
 
 const items = [
   "Working through picoCTF General Skills and Cryptography.",

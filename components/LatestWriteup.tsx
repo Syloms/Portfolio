@@ -1,4 +1,4 @@
-import SectionHeading from "./sectionheadings";
+import SectionHeading from "./SectionHeadings";
 
 export default function LatestWriteup() {
   return (
