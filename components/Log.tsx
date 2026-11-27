@@ -1,9 +1,16 @@
 import SectionHeading from "./SectionHeadings";
 
+type Evidence = {
+  src: string; // path under /public, e.g. "/writeups/q1-conversations.png"
+  alt: string;
+  caption?: string;
+};
+
 type Details = {
   challenge: string;
   approach: string[];
   commands?: string;
+  images?: Evidence[];
   takeaway: string;
 };
 
@@ -28,7 +35,7 @@ const entries: Entry[] = [
     tags: ["flutter", "dart", "capstone", "admin-panel"],
     href: "https://github.com/Syloms/Cargo",
   },
-   {
+  {
     id: "LOG-002",
     title: "Pastil POS",
     category: "dev project",
@@ -176,6 +183,69 @@ icat -o <offset> disk.flag.img <inode of the intact file>`,
         "When there are several partitions, test each offset instead of assuming. Deleted files can leave entries whose inodes are reused, so when one file gives nothing, check for similarly named siblings.",
     },
   },
+  {
+    id: "LOG-009",
+    title: "CyberDefenders — TeamCity Webshell PCAP",
+    category: "CTF write-up",
+    summary:
+      "Network forensics: a packet capture of an attacker exploiting a JetBrains TeamCity server, uploading a webshell as a plugin, and escaping to the host through Docker. I rebuilt the attack timeline in Wireshark from the first authentication bypass request to the final container escape.",
+    tags: ["CyberDefenders", "network-forensics", "wireshark", "teamcity", "CVE-2024-27198", "mitre-attack"],
+    tools: ["Wireshark", "CyberChef", "NVD", "MITRE ATT&CK"],
+    details: {
+      challenge:
+        "Given a PCAP from a compromised web server, identify the entry point, the attacker's tools and techniques, and the extent of the compromise across nine questions.",
+      approach: [
+        "Attacker IP (23.158.56.196): Statistics → Conversations (IPv4) showed one external host dominating traffic to the server. I confirmed it by behavior, since it sent the exploit requests and the plugin upload.",
+        "Server version (2023.11.3): the Server header was empty, so I followed the HTTP stream of GET /hax?jsp=/app/rest/server;.jsp. The XML response carries the version in its server tag.",
+        "CVE (CVE-2024-27198): TeamCity before 2023.11.4 has an authentication bypass. The attacker's path, a made-up page plus a jsp parameter ending in ;.jsp, is the known signature, and it reached protected REST endpoints without logging in.",
+        "Basic Auth credentials: filter on http.authbasic from the attacker, add the decoded Credentials line as a column, then check each response. A 401 means the login failed and a 2xx means it worked, so only the 2xx one counts.",
+        "Webshell upload (NSt8bHTg.zip): a multipart POST to /admin/pluginUpload.html, authenticated with a Bearer token the attacker had just created through the REST API. The ZIP is a TeamCity plugin that contains a JSP shell, later called at /plugins/NSt8bHTg/NSt8bHTg.jsp.",
+        "First command time: filter POST requests to the .jsp path, sort by time, and switch the time display to UTC. The earliest POST after the upload (about 08:03:06 UTC on 2024-06-30) is the first command.",
+        "Tampered credentials (a1l4m:youarecompromised): a POST to the shell carried a urlencoded cmd value that echoed new credentials into a Creds file under /tmp. Wireshark decodes the body in the packet details.",
+        "MITRE technique (T1565.001, Stored Data Manipulation): the Data Manipulation family has stored, transmitted, and runtime sub-techniques. Overwriting a file on disk changes data at rest, so it is stored.",
+        "Host escape (docker run --rm -it -v /:/host ubuntu chroot /host): a later POST to the shell mounted the host root filesystem into a container and chrooted into it, which gives root-level control of the host.",
+      ],
+      commands: `ip.src == 23.158.56.196 && http.request
+frame contains "/app/rest/server"
+ip.src == 23.158.56.196 && http.authbasic
+http.request.method == "POST" && http.request.uri contains "pluginUpload"
+ip.src == 23.158.56.196 && http.request.method == "POST" && http.request.uri contains ".jsp"`,
+      images: [
+        {
+          src: "/writeups/q1-conversations.png",
+          alt: "Wireshark Conversations window listing IPv4 hosts with 23.158.56.196 highlighted",
+          caption: "Q1 — Conversations view, attacker candidate",
+        },
+        {
+          src: "/writeups/q2-server-version.png",
+          alt: "HTTP stream showing the TeamCity server XML with version 2023.11.3 highlighted",
+          caption: "Q2 — version in the REST response body",
+        },
+        {
+          src: "/writeups/q5-plugin-upload.png",
+          alt: "HTTP stream showing a multipart POST to /admin/pluginUpload.html uploading NSt8bHTg.zip",
+          caption: "Q5 — plugin upload carrying the JSP shell",
+        },
+        {
+          src: "/writeups/q7-creds-write.png",
+          alt: "Packet details showing a cmd value that writes new credentials into a Creds file",
+          caption: "Q7 — credentials file overwritten",
+        },
+        {
+          src: "/writeups/q8-mitre-t1565.png",
+          alt: "MITRE ATT&CK page for Data Manipulation T1565 with its three sub-techniques",
+          caption: "Q8 — T1565 sub-techniques",
+        },
+        {
+          src: "/writeups/q9-docker-chroot.png",
+          alt: "Packet details showing cmd=docker run --rm -it -v /:/host ubuntu chroot /host",
+          caption: "Q9 — container escape command",
+        },
+      ],
+      takeaway:
+        "The whole attack is visible in plain HTTP: bypass, token, plugin upload, shell, host escape. Start from Conversations, then follow one attacker IP through the requests in time order. A filter that returns nothing usually means the wrong direction or a port Wireshark did not decode as HTTP.",
+    },
+  },
 ];
 
 export default function Log() {
@@ -246,6 +316,32 @@ export default function Log() {
                         <pre className="overflow-x-auto rounded border border-border bg-bg p-3 font-mono text-xs text-ink">
                           {e.details.commands}
                         </pre>
+                      </div>
+                    )}
+                    {e.details.images && (
+                      <div>
+                        <p className="mb-2 font-mono text-xs uppercase tracking-wide text-teal">
+                          evidence
+                        </p>
+                        <div className="grid gap-4 sm:grid-cols-2">
+                          {e.details.images.map((img) => (
+                            <figure key={img.src}>
+                              <a href={img.src} target="_blank" rel="noreferrer">
+                                <img
+                                  src={img.src}
+                                  alt={img.alt}
+                                  loading="lazy"
+                                  className="w-full rounded border border-border"
+                                />
+                              </a>
+                              {img.caption && (
+                                <figcaption className="mt-1 font-mono text-xs text-muted">
+                                  {img.caption}
+                                </figcaption>
+                              )}
+                            </figure>
+                          ))}
+                        </div>
                       </div>
                     )}
                     <div>
