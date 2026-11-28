@@ -23,14 +23,14 @@ const toolbox = ["Linux", "Wireshark", "Nmap", "Burp Suite", "Flutter", "Dart", 
 
 export default function Skills() {
   return (
-    <section id="skills" className="border-b border-border px-6 py-16">
+    <section id="skills" className="border-b border-border px-6 py-10 sm:py-16">
       <div className="mx-auto max-w-5xl">
         <SectionHeading index="03" label="skills" />
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
           {groups.map((g) => (
             <div
               key={g.label}
-              className="rounded-lg border border-border bg-panel p-5"
+              className="rounded-lg border border-border bg-panel p-4 sm:p-5"
             >
               <h3 className="mb-3 font-mono text-xs uppercase tracking-wide text-amber">
                 {g.label}

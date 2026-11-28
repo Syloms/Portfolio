@@ -9,7 +9,7 @@ const links = [
 
 export default function Contact() {
   return (
-    <section id="contact" className="px-6 py-16">
+    <section id="contact" className="px-6 py-10 sm:py-16">
       <div className="mx-auto max-w-5xl">
         <SectionHeading index="04" label="contact" />
         <div className="rounded-lg border border-border bg-panel p-6 sm:p-8">
@@ -25,10 +25,10 @@ export default function Contact() {
                 href={l.href}
                 target={l.href.startsWith("http") ? "_blank" : undefined}
                 rel="noreferrer"
-                className="flex items-center justify-between rounded border border-border px-4 py-3 font-mono text-sm text-ink transition-colors hover:border-amber hover:text-amber"
+                className="flex flex-col items-start gap-0.5 sm:flex-row sm:items-center sm:justify-between rounded border border-border px-4 py-3 font-mono text-sm text-ink transition-colors hover:border-amber hover:text-amber"
               >
                 <span className="text-muted">{l.label}</span>
-                <span>{l.value}</span>
+                <span className="break-all">{l.value}</span>
               </a>
             ))}
           </div>

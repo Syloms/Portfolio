@@ -129,14 +129,14 @@ export default function Certifications() {
   const [active, setActive] = useState<LightboxItem | null>(null);
 
   return (
-    <section id="credentials" className="border-b border-border px-6 py-16">
+    <section id="credentials" className="border-b border-border px-6 py-10 sm:py-16">
       <div className="mx-auto max-w-5xl">
         <SectionHeading index="02" label="credentials" />
         <div className="space-y-3">
           {credentials.map((c) => (
             <div
               key={c.id}
-              className="flex flex-col gap-4 rounded-lg border border-border bg-panel p-5 sm:flex-row sm:items-center sm:justify-between"
+              className="flex flex-col gap-4 rounded-lg border border-border bg-panel p-4 sm:p-5 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="flex items-start gap-4">
                 <span className="mt-0.5 font-mono text-xs text-muted">{c.id}</span>
@@ -189,7 +189,7 @@ export default function Certifications() {
                 <img
                   src={e.image}
                   alt={e.title}
-                  className="h-40 w-full object-cover transition-opacity group-hover:opacity-70"
+                  className="h-32 sm:h-40 w-full object-cover transition-opacity group-hover:opacity-70"
                 />
                 <span className="pointer-events-none absolute inset-0 flex items-center justify-center bg-bg/0 font-mono text-xs text-ink opacity-0 transition-opacity group-hover:bg-bg/50 group-hover:opacity-100">
                   view
@@ -206,7 +206,7 @@ export default function Certifications() {
 
       {active && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-bg/90 p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-bg/90 p-3 sm:p-6"
           onClick={() => setActive(null)}
         >
           <div

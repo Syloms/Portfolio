@@ -2,7 +2,7 @@ import SectionHeading from "./SectionHeadings";
 
 export default function About() {
   return (
-    <section id="about" className="border-b border-border px-6 py-16">
+    <section id="about" className="border-b border-border px-6 py-10 sm:py-16">
       <div className="mx-auto max-w-5xl">
         <SectionHeading index="01" label="about" />
         <div className="grid gap-10 sm:grid-cols-[1.3fr,1fr]">
@@ -36,31 +36,31 @@ export default function About() {
             <dl className="space-y-2">
               <div className="flex justify-between gap-4">
                 <dt className="text-muted">education</dt>
-                <dd className="text-right text-ink">BSIT, Southway College of Technology</dd>
+                <dd className="break-words text-right text-ink">BSIT, Southway College of Technology</dd>
               </div>
               <div className="flex justify-between gap-4">
                 <dt className="text-muted">background</dt>
-                <dd className="text-right text-ink">Flutter developer</dd>
+                <dd className="break-words text-right text-ink">Flutter developer</dd>
               </div>
               <div className="flex justify-between gap-4">
                 <dt className="text-muted">exercise</dt>
-                <dd className="text-right text-ink">Cyber Defense Exercise Qualifiers, PH Army</dd>
+                <dd className="break-wordstext-right text-ink">Cyber Defense Exercise Qualifiers, PH Army</dd>
               </div>
               <div className="flex justify-between gap-4">
                 <dt className="text-muted">process</dt>
-                <dd className="text-right text-ink">Lean Six Sigma White &amp; Yellow Belt</dd>
+                <dd className="break-wordstext-right text-ink">Lean Six Sigma White &amp; Yellow Belt</dd>
               </div>
               <div className="flex justify-between gap-4">
                 <dt className="text-muted">focus</dt>
-                <dd className="text-right text-ink">applying dev skills to security</dd>
+                <dd className="break-wordstext-right text-ink">applying dev skills to security</dd>
               </div>
               <div className="flex justify-between gap-4">
                 <dt className="text-muted">currently</dt>
-                <dd className="text-right text-ink">picoCTF practice</dd>
+                <dd className="break-words text-right text-ink">picoCTF practice</dd>
               </div>
               <div className="flex justify-between gap-4">
                 <dt className="text-muted">status</dt>
-                <dd className="text-right text-teal">actively learning</dd>
+                <dd className="break-wordstext-right text-teal">actively learning</dd>
               </div>
             </dl>
           </div>

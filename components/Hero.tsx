@@ -38,11 +38,11 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="grid-fade relative overflow-hidden border-b border-border px-6 pb-20 pt-16 sm:pt-24"
+      className="grid-fade relative overflow-hidden border-b border-border px-6 pb-12 pt-10 sm:pb-20 sm:pt-24"
     >
       <div className="relative z-10 mx-auto max-w-5xl">
         <Greeting />
-        <div className="scan animate-fade-in terminal-fade rounded-lg border border-border bg-panel p-6 opacity-0 shadow-2xl shadow-black/40 sm:p-8">
+        <div className="scan sweep animate-fade-in terminal-fade rounded-lg border border-border bg-panel p-4 opacity-0 shadow-2xl shadow-black/40 sm:p-8">
           <div className="mb-4 flex items-center gap-2">
             <span className="h-3 w-3 rounded-full bg-alert/70" />
             <span className="h-3 w-3 rounded-full bg-amber/70" />
@@ -68,7 +68,7 @@ export default function Hero() {
                     )}
                   </p>
                   {(showOutput[i] || i < lineIndex) && (
-                    <p className="pl-4 text-muted">{line.output}</p>
+                    <p className="pl-4 text-muted break-words">{line.output}</p>
                   )}
                 </div>
               );
@@ -77,17 +77,17 @@ export default function Hero() {
         </div>
 
         <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div className="flex items-center gap-5">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
             <img
-              src="/profile.jpg"
-              alt="EthanJames Estino"
-              className="h-20 w-20 shrink-0 rounded-lg border border-border object-cover shadow-lg shadow-black/30 sm:h-24 sm:w-24"
-            />
+  src="/profile.jpg"
+  alt="EthanJames Estino"
+  className="glitch-img h-20 w-20 shrink-0 rounded-lg border border-border object-cover shadow-lg shadow-black/30 sm:h-24 sm:w-24"
+              />
             <div>
-              <h1 className="font-mono text-3xl font-semibold text-ink sm:text-4xl">
-                  EthanJames Estino
-                </h1>
-                <p className="mt-2 font-mono text-lg text-ink sm:text-xl">
+              <h1 className="glitch font-mono text-3xl font-semibold text-ink sm:text-4xl">
+  EthanJames Estino
+</h1>
+                <p className="mt-2 font-mono text-base text-ink sm:text-xl">
                   Learning how things break, <em className="not-italic text-amber">to help defend them.</em>
                 </p>
                 <p className="mt-3 max-w-xl text-muted">
@@ -95,7 +95,7 @@ export default function Hero() {
                 </p>
             </div>
           </div>
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
             <a
               href="#log"
               className="rounded border border-amber px-4 py-2 font-mono text-sm text-amber transition-colors hover:bg-amber hover:text-bg"

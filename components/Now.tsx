@@ -9,7 +9,7 @@ const items = [
 
 export default function Now() {
   return (
-    <section id="now" className="border-b border-border px-6 py-16">
+    <section id="now" className="border-b border-border px-6 py-10 sm:py-16">
       <div className="mx-auto max-w-5xl">
         <SectionHeading index="02" label="now" meta="updated Nov 2026" />
         <ol className="space-y-3 font-mono text-sm">
